@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danger Tiles - Twitter Header</title>
+    <title>TAKKOFUN - Twitter Header</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <style>
@@ -22,7 +22,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2rem;
+            gap: 3rem;
             padding: 2rem;
         }
 
@@ -32,7 +32,13 @@
             margin-bottom: 0.5rem;
         }
 
-        /* Twitter Header - 1500x500 */
+        /* Scale container for display (shows 1500x500 at 60% scale) */
+        .scale-container {
+            transform: scale(0.55);
+            transform-origin: center;
+        }
+
+        /* ============ Twitter Header - 1500x500 ============ */
         .twitter-header {
             width: 1500px;
             height: 500px;
@@ -44,41 +50,44 @@
             justify-content: center;
         }
 
-        /* Animated grid background */
-        .grid-bg {
+        /* Grid background pattern */
+        .grid-pattern {
             position: absolute;
             inset: 0;
-            display: grid;
-            grid-template-columns: repeat(25, 1fr);
-            grid-template-rows: repeat(8, 1fr);
-            gap: 4px;
-            padding: 20px;
-            opacity: 0.3;
+            background-image:
+                linear-gradient(rgba(39, 39, 42, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(39, 39, 42, 0.3) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.5;
         }
 
-        .grid-tile {
-            background: #1c1c1f;
-            border: 1px solid #27272a;
-            border-radius: 4px;
+        /* Glow effects */
+        .glow-1 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 60%);
+            top: 50%;
+            left: 25%;
+            transform: translate(-50%, -50%);
         }
 
-        .grid-tile.accent {
-            background: rgba(0, 212, 170, 0.2);
-            border-color: rgba(0, 212, 170, 0.4);
+        .glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.1) 0%, transparent 60%);
+            top: 30%;
+            right: 15%;
         }
 
-        .grid-tile.danger {
-            background: rgba(255, 71, 87, 0.2);
-            border-color: rgba(255, 71, 87, 0.4);
-        }
-
-        /* Gradient overlays for fading effect */
+        /* Fade edges */
         .fade-left {
             position: absolute;
             left: 0;
             top: 0;
             bottom: 0;
-            width: 300px;
+            width: 200px;
             background: linear-gradient(90deg, #0a0a0b 0%, transparent 100%);
             z-index: 1;
         }
@@ -88,51 +97,9 @@
             right: 0;
             top: 0;
             bottom: 0;
-            width: 300px;
+            width: 200px;
             background: linear-gradient(-90deg, #0a0a0b 0%, transparent 100%);
             z-index: 1;
-        }
-
-        .fade-top {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 100px;
-            background: linear-gradient(180deg, #0a0a0b 0%, transparent 100%);
-            z-index: 1;
-        }
-
-        .fade-bottom {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 100px;
-            background: linear-gradient(0deg, #0a0a0b 0%, transparent 100%);
-            z-index: 1;
-        }
-
-        /* Glow effects */
-        .glow-accent {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 70%);
-            top: 50%;
-            left: 30%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-        }
-
-        .glow-danger {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(255, 71, 87, 0.1) 0%, transparent 70%);
-            top: 40%;
-            right: 20%;
-            z-index: 0;
         }
 
         /* Main content */
@@ -141,74 +108,44 @@
             z-index: 2;
             display: flex;
             align-items: center;
-            gap: 4rem;
+            gap: 2rem;
         }
 
-        .header-logo {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .header-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .header-tile {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(145deg, #1c1c1f, #242428);
-            border: 2px solid #27272a;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 800;
-        }
-
-        .header-tile.accent {
-            background: rgba(0, 212, 170, 0.15);
-            border-color: #00d4aa;
+        .header-icon {
+            width: 120px;
+            height: 120px;
             color: #00d4aa;
-            box-shadow: 0 0 25px rgba(0, 212, 170, 0.4);
+            filter: drop-shadow(0 0 30px rgba(0, 212, 170, 0.4));
         }
 
-        .header-tile.danger {
-            background: rgba(255, 71, 87, 0.15);
-            border-color: #ff4757;
-            color: #ff4757;
-            box-shadow: 0 0 25px rgba(255, 71, 87, 0.4);
+        .header-icon svg {
+            width: 100%;
+            height: 100%;
         }
 
         .header-text {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .header-title {
-            font-size: 5rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #fafafa;
             line-height: 1;
-            background: linear-gradient(135deg, #fafafa 0%, #00d4aa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        }
+
+        .header-title .accent {
+            color: #00d4aa;
         }
 
         .header-tagline {
             font-size: 1.75rem;
             color: #a1a1aa;
             font-weight: 500;
-        }
-
-        .header-tagline span {
-            color: #00d4aa;
+            letter-spacing: 0.02em;
         }
 
         .header-badge {
@@ -222,7 +159,9 @@
             color: #00d4aa;
             font-size: 0.875rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            width: fit-content;
         }
 
         .header-badge::before {
@@ -231,36 +170,67 @@
             height: 8px;
             background: #00d4aa;
             border-radius: 50%;
-            animation: blink 1.5s ease-in-out infinite;
         }
 
-        @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.3;
-            }
+        /* ============ Header Variant 2 - Centered ============ */
+        .twitter-header-centered {
+            width: 1500px;
+            height: 500px;
+            background: #0a0a0b;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Scale container for display */
-        .scale-container {
-            transform: scale(0.6);
-            transform-origin: center;
+        .centered-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
         }
 
-        .info {
-            color: #a1a1aa;
-            font-size: 0.875rem;
-            text-align: center;
-            max-width: 600px;
-            line-height: 1.6;
+        .centered-icon {
+            width: 80px;
+            height: 80px;
+            color: #00d4aa;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 170, 0.4));
+            margin-bottom: 0.5rem;
         }
 
-        /* Variant 2 - Minimal Header */
+        .centered-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .centered-title {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #fafafa;
+        }
+
+        .centered-title .accent {
+            color: #00d4aa;
+        }
+
+        .centered-tagline {
+            font-size: 1.5rem;
+            color: #52525b;
+            font-weight: 500;
+        }
+
+        .gradient-line {
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d4aa, transparent);
+            border-radius: 2px;
+        }
+
+        /* ============ Header Variant 3 - Minimal ============ */
         .twitter-header-minimal {
             width: 1500px;
             height: 500px;
@@ -276,113 +246,117 @@
             position: relative;
             z-index: 2;
             display: flex;
-            flex-direction: column;
             align-items: center;
             gap: 1.5rem;
         }
 
+        .minimal-icon {
+            width: 100px;
+            height: 100px;
+            color: #00d4aa;
+        }
+
+        .minimal-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
         .minimal-title {
-            font-size: 6rem;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            background: linear-gradient(135deg, #fafafa 0%, #00d4aa 50%, #ff4757 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 5.5rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #fafafa;
         }
 
-        .minimal-tagline {
-            font-size: 2rem;
-            color: #52525b;
-            font-weight: 500;
+        .minimal-title .accent {
+            color: #00d4aa;
         }
 
-        .gradient-line {
-            width: 200px;
-            height: 4px;
-            background: linear-gradient(90deg, #00d4aa, #ff4757);
-            border-radius: 2px;
+        /* Info */
+        .info {
+            color: #a1a1aa;
+            font-size: 0.875rem;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
         }
     </style>
 </head>
 
 <body>
-    <div class="label">Twitter/X Header (1500x500) - Variant 1</div>
+    <!-- Variant 1: Full Header with Badge -->
+    <div class="label">Twitter/X Header (1500x500) - Full</div>
     <div class="scale-container">
-        <div class="twitter-header" id="header-1">
-            <!-- Background grid -->
-            <div class="grid-bg">
-                <script>
-                    // Generate grid tiles
-                    const gridBg = document.querySelector('.grid-bg');
-                    for (let i = 0; i < 200; i++) {
-                        const tile = document.createElement('div');
-                        tile.className = 'grid-tile';
-                        // Random accent/danger tiles
-                        if (Math.random() < 0.05) {
-                            tile.className += ' accent';
-                        } else if (Math.random() < 0.03) {
-                            tile.className += ' danger';
-                        }
-                        gridBg.appendChild(tile);
-                    }
-                </script>
-            </div>
-
-            <!-- Fade overlays -->
+        <div class="twitter-header" id="header-full">
+            <div class="grid-pattern"></div>
+            <div class="glow-1"></div>
+            <div class="glow-2"></div>
             <div class="fade-left"></div>
             <div class="fade-right"></div>
-            <div class="fade-top"></div>
-            <div class="fade-bottom"></div>
 
-            <!-- Glow effects -->
-            <div class="glow-accent"></div>
-            <div class="glow-danger"></div>
-
-            <!-- Main content -->
             <div class="header-content">
-                <div class="header-logo">
-                    <div class="header-grid">
-                        <div class="header-tile"></div>
-                        <div class="header-tile accent">X</div>
-                        <div class="header-tile"></div>
-                        <div class="header-tile accent">O</div>
-                        <div class="header-tile danger">💀</div>
-                        <div class="header-tile"></div>
-                        <div class="header-tile"></div>
-                        <div class="header-tile accent">X</div>
-                        <div class="header-tile"></div>
-                    </div>
+                <div class="header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                        <line x1="12" y1="22" x2="12" y2="15.5" />
+                        <polyline points="22 8.5 12 15.5 2 8.5" />
+                    </svg>
                 </div>
                 <div class="header-text">
                     <div class="header-badge">LIVE ON MONAD</div>
-                    <div class="header-title">DANGER TILES</div>
-                    <div class="header-tagline">Step carefully. <span>Win big.</span></div>
+                    <div class="header-title">TAKKO<span class="accent">FUN</span></div>
+                    <div class="header-tagline">Step carefully. Win big.</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="label" style="margin-top: 2rem;">Twitter/X Header (1500x500) - Variant 2 (Minimal)</div>
+    <!-- Variant 2: Centered -->
+    <div class="label" style="margin-top: 2rem;">Twitter/X Header (1500x500) - Centered</div>
     <div class="scale-container">
-        <div class="twitter-header-minimal" id="header-2">
-            <div class="glow-accent" style="left: 50%;"></div>
-            <div class="minimal-content">
+        <div class="twitter-header-centered" id="header-centered">
+            <div class="glow-1" style="left: 50%;"></div>
+
+            <div class="centered-content">
+                <div class="centered-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                        <line x1="12" y1="22" x2="12" y2="15.5" />
+                        <polyline points="22 8.5 12 15.5 2 8.5" />
+                    </svg>
+                </div>
                 <div class="gradient-line"></div>
-                <div class="minimal-title">DANGER TILES</div>
-                <div class="minimal-tagline">25 tiles. 2 are lethal. Win the pot.</div>
+                <div class="centered-title">TAKKO<span class="accent">FUN</span></div>
+                <div class="centered-tagline">takko.fun</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Variant 3: Minimal -->
+    <div class="label" style="margin-top: 2rem;">Twitter/X Header (1500x500) - Minimal</div>
+    <div class="scale-container">
+        <div class="twitter-header-minimal" id="header-minimal">
+            <div class="minimal-content">
+                <div class="minimal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                        <line x1="12" y1="22" x2="12" y2="15.5" />
+                        <polyline points="22 8.5 12 15.5 2 8.5" />
+                    </svg>
+                </div>
+                <div class="minimal-title">TAKKO<span class="accent">FUN</span></div>
             </div>
         </div>
     </div>
 
     <div class="info" style="margin-top: 2rem;">
-        <p><strong>How to download:</strong></p>
-        <p>1. Open browser DevTools (F12) → Select the header element</p>
-        <p>2. Right-click → "Capture node screenshot"</p>
-        <p>Or use a screenshot tool to capture at 1500x500 pixels</p>
+        <p><strong>How to download at full resolution:</strong></p>
+        <p>1. Open DevTools (F12) → Select the header element (e.g., #header-full)</p>
+        <p>2. Right-click the element → "Capture node screenshot"</p>
+        <p>This will save the image at the full 1500x500 resolution.</p>
     </div>
 </body>
 
 </html>
 </CodeContent>
-<parameter name="Complexity">4
+<parameter name="Complexity">3
